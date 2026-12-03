@@ -1,0 +1,11 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hörtext</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#f6f4ef;color:#23262b}</style></head><body>
+<p id="m">Einen Moment, die Aufnahme wird gesucht …</p>
+<script>
+(function(){var B="/klexikon-hoertexte/",m=location.pathname.match(/\/mp3\/([^\/]+?)_[0-9a-f]{6,}(?:_[a-z0-9]+)?\.mp3$/i);
+if(!m){document.getElementById("m").textContent="Seite nicht gefunden.";return;}
+var slug=decodeURIComponent(m[1]).toLowerCase();
+fetch(B+"mp3/_alt.json",{cache:"no-cache"}).then(function(r){return r.json();}).then(function(d){var f=d[slug];
+if(f){location.replace(B+"mp3/"+encodeURIComponent(f));}else{document.getElementById("m").textContent="Aufnahme nicht gefunden.";}})
+.catch(function(){document.getElementById("m").textContent="Bitte Seite neu laden.";});})();
+</script></body></html>
