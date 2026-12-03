@@ -1,0 +1,12 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hörtext</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#f6f4ef;color:#23262b}</style></head><body>
+<p id="m">Einen Moment, die Aufnahme wird geladen …</p>
+<script>
+(function(){var Z="https://snice-klexikon-hoertexte.pages.dev/mp3/",p=location.pathname,m=p.match(/\/mp3\/([^\/]+\.mp3)$/i);
+if(!m){location.replace("https://snice-unterricht.eu/");return;}
+var f=decodeURIComponent(m[1]),s=f.match(/^(.+?)_[0-9a-f]{6,}(?:_[a-z0-9]+)?\.mp3$/i);
+function go(x){location.replace(Z+encodeURIComponent(x));}
+if(!s){go(f);return;}
+fetch("/klexikon-hoertexte/mp3/_alt.json").then(function(r){return r.json();}).then(function(a){go(a[s[1]]||f);}).catch(function(){go(f);});
+})();
+</script></body></html>
